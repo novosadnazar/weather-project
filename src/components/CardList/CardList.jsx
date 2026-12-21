@@ -1,9 +1,15 @@
 import React from "react";
 import CityCard from "../CityCard/CityCard";
-import style from "./CardList.module.css"
+import style from "./CardList.module.css";
 
-
-const CardList = ({ cities, onRefresh, onDelete, onSelect, onFavorite }) => {
+const CardList = ({
+  cities,
+  onRefresh,
+  onDelete,
+  onSelect,
+  onFavorite,
+  favorites,
+}) => {
   return (
     <section className={style.list}>
       <div className={style.grid}>
@@ -15,6 +21,7 @@ const CardList = ({ cities, onRefresh, onDelete, onSelect, onFavorite }) => {
             onDelete={onDelete}
             onSelect={onSelect}
             onFavorite={onFavorite}
+            isFavorite={favorites.includes(city.id)}
           />
         ))}
       </div>
@@ -22,4 +29,4 @@ const CardList = ({ cities, onRefresh, onDelete, onSelect, onFavorite }) => {
   );
 };
 
-export default CardList
+export default CardList;

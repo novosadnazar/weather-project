@@ -1,10 +1,20 @@
-
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { logout } from "../../store/authSlice";
+import { notify } from "../../store/notesSlice";
 import style from "./Header.module.css";
 import headerLogo from "../../assets/img/header-logo.png";
 import headerUser from "../../assets/img/header-user.png";
 
-const Header = ({ onToggle, username }) => {
+const Header = ({ onToggle }) => {
+  const dispatch = useDispatch();
+  const username = useSelector((s) => s.auth.user?.username);
+  const favCount = useSelector((s) => s.cities.favorites.length);
+  const handleLogout = () => {
+    dispatch(logout());
+    dispatch(notify("Ви вийшли з акаунта."));
+  };
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const toggleMobileMenu = () => {
@@ -18,35 +28,49 @@ const Header = ({ onToggle, username }) => {
   return (
     <header className={style.header}>
       <div className={`container ${style.headerContainer}`}>
-        <a href="./index.html" className={style.headerLink}>
+        <Link to="/" className={style.headerLink}>
           <img src={headerLogo} alt="logo" className={style.headerLogo} />
-        </a>
+        </Link>
 
         <nav
           className={`${style.headerNav} ${isMenuOpen ? style.navOpen : ""}`}
         >
           <ul className={style.navList}>
             <li className={style.navItem}>
-              <a href="#" className={style.navLink} onClick={handleLinkClick}>
-                Who we are
-              </a>
+              <Link to="/" className={style.navLink} onClick={handleLinkClick}>
+                Home
+              </Link>
             </li>
             <li className={style.navItem}>
-              <a href="#" className={style.navLink} onClick={handleLinkClick}>
+              <Link
+                to="/contacts"
+                className={style.navLink}
+                onClick={handleLinkClick}
+              >
                 Contacts
-              </a>
+              </Link>
             </li>
             <li className={style.navItem}>
-              <a href="#" className={style.navLink} onClick={handleLinkClick}>
-                Menu
-              </a>
+              <Link
+                to="/favorites"
+                className={style.navLink}
+                onClick={handleLinkClick}
+              >
+                Favorites ({favCount})
+              </Link>
             </li>
 
-           
             <li className={style.mobileOnlyItem}>
               {username ? (
                 <div className={style.heroMobileGreeting}>
-                  Hello, <span className={style.heroUserName}>{username}!</span>
+                  Hello, <span className={style.heroUserName}>{username}!</span>{" "}
+                  <button
+                    type="button"
+                    className={style.headerBtn}
+                    onClick={handleLogout}
+                  >
+                    Log out
+                  </button>
                 </div>
               ) : (
                 <button
@@ -57,7 +81,7 @@ const Header = ({ onToggle, username }) => {
                     handleLinkClick();
                   }}
                 >
-                  Sign Up
+                  Log In
                 </button>
               )}
             </li>
@@ -70,12 +94,18 @@ const Header = ({ onToggle, username }) => {
           </ul>
         </nav>
 
-
         <ul className={style.headerList}>
           <li className={`${style.headerItem} ${style.desktopOnly}`}>
             {username ? (
               <div className={style.desktopGreeting}>
-                Hello, <span className={style.userName}>{username}!</span>
+                Hello, <span className={style.userName}>{username}!</span>{" "}
+                <button
+                  type="button"
+                  className={style.headerBtn}
+                  onClick={handleLogout}
+                >
+                  Log out
+                </button>
               </div>
             ) : (
               <button
@@ -83,17 +113,15 @@ const Header = ({ onToggle, username }) => {
                 className={style.headerBtn}
                 onClick={onToggle}
               >
-                Sign Up
+                Log In
               </button>
             )}
           </li>
 
-         
           <li className={`${style.headerItem} ${style.desktopOnly}`}>
             <img src={headerUser} alt="user-logo" />
           </li>
 
-          
           <li className={style.burgerItem}>
             <button
               type="button"

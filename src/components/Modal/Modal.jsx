@@ -1,10 +1,15 @@
 import { useState, useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { logIn, signUp } from "../../store/authSlice";
 import style from "./Modal.module.css";
 import { createPortal } from "react-dom";
 
 const rootModal = document.querySelector("#root-modal");
 
-const Modal = ({ onToggle, setUsername }) => {
+const Modal = ({ onToggle }) => {
+  const dispatch = useDispatch();
+  const [isLogin, setIsLogin] = useState(true);
+  const title = isLogin ? "Log In" : "Sign up";
   const [userNameInput, setUserNameInput] = useState("");
 
   useEffect(() => {
@@ -25,36 +30,40 @@ const Modal = ({ onToggle, setUsername }) => {
     }
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-
-    if (userNameInput.trim() !== "") {
-      setUsername(userNameInput);
-      onToggle();
-    }
+    const data = Object.fromEntries(new FormData(event.currentTarget));
+    if (!isLogin && !userNameInput.trim()) return;
+    const action = isLogin
+      ? logIn(data)
+      : signUp({ ...data, username: userNameInput });
+    if (await dispatch(action)) onToggle();
   };
 
   return createPortal(
     <div className={style.backdrop} onClick={handleBackdropClick}>
       <div className={style.modal}>
-        <h2 className={style.modalTitle}>Sign up</h2>
+        <h2 className={style.modalTitle}>{title}</h2>
 
         <form onSubmit={handleSubmit}>
-          <label className={style.modalLabel}>
-            Username
-            <input
-              type="text"
-              placeholder="Username"
-              className={style.modalInput}
-              value={userNameInput}
-              onChange={(e) => setUserNameInput(e.target.value)}
-              required
-            />
-          </label>
+          {!isLogin && (
+            <label className={style.modalLabel}>
+              Username
+              <input
+                type="text"
+                placeholder="Username"
+                className={style.modalInput}
+                value={userNameInput}
+                onChange={(e) => setUserNameInput(e.target.value)}
+                required
+              />
+            </label>
+          )}
           <label className={style.modalLabel}>
             E-Mail
             <input
               type="email"
+              name="email"
               placeholder="E-Mail"
               className={style.modalInput}
               required
@@ -64,6 +73,8 @@ const Modal = ({ onToggle, setUsername }) => {
             Password
             <input
               type="password"
+              name="password"
+              minLength={6}
               placeholder="Password"
               className={style.modalInput}
               required
@@ -71,16 +82,23 @@ const Modal = ({ onToggle, setUsername }) => {
           </label>
 
           <button type="submit" className={style.modalBtn}>
-            Sign up
+            {title}
           </button>
         </form>
 
         <p className={style.modalText}>
-          Already have an account? <a href="#">Log In</a>
+          {isLogin ? "No account yet?" : "Already have an account?"}
+          <button
+            type="button"
+            className={style.switchBtn}
+            onClick={() => setIsLogin(!isLogin)}
+          >
+            {isLogin ? "Sign up" : "Log In"}
+          </button>
         </p>
       </div>
     </div>,
-    rootModal
+    rootModal,
   );
 };
 
