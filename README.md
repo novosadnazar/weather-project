@@ -1,56 +1,91 @@
-<div align="center">🌤️ Weather App
-A responsive weather application built with React and Vite.
+# 🌤️ Weather App
 
-Live Demo · Source Code
+A modern and responsive weather application built with **React 19** and **Vite**. The project focuses on providing a clean, intuitive user interface and displaying weather-related information in an easy-to-understand format.
 
+**[🌐 Live Demo](#) · [📂 Source Code](https://github.com/novosadnazar/weather-project)**
 
+---
 
-</div>📌 About
-Weather App is a frontend project created with React and Vite. The goal of the project is to build a clear, responsive interface for presenting weather-related information.
-Project status: Update this line to In development or Completed, depending on the current state of the project.
+## 📌 About the Project
 
-✨ Features
-- Responsive layout for desktop and mobile screens.
-- Weather information presented in a clear interface.
-- Date formatting with date-fns.
-- Weather-related icons using react-icons.
-Add other features here only when they are implemented (for example, city search or a multi-day forecast).
-🛠️ Built With
-Technology	Purpose
-React 19	Building the user interface
-Vite	Development server and production build
-JavaScript (ES6+)	Application logic
-CSS	Styling and responsive layout
-date-fns	Date formatting and manipulation
-React Icons	Icon components
-Swiper	Sliders and carousels, if used in the interface
-🚀 Getting Started
-To run the project locally, follow these steps.
-Prerequisites
-- Node.js — preferably the latest LTS version.
-- npm (included with Node.js).
-Installation
-# Clone the repository
+Weather App is a frontend application developed as a personal project to practice modern React development and improve frontend engineering skills.
+
+The application features a responsive design, reusable UI components, and third-party libraries to create a smooth and user-friendly experience.
+
+**Project Status:** In Development
+
+## ✨ Features
+
+- 📱 **Responsive Design** — optimized for desktop, tablet, and mobile devices.
+- 🌦️ **Weather Interface** — clear presentation of weather-related information.
+- 📅 **Date Formatting** — date manipulation and formatting with `date-fns`.
+- 🎨 **Weather Icons** — visual elements powered by `react-icons`.
+- 🧩 **Component-Based Architecture** — organized and reusable React components.
+
+## 🛠️ Technologies
+
+| Technology | Purpose |
+|---|---|
+| React 19 | Building the user interface |
+| Vite | Development environment and build tool |
+| JavaScript (ES6+) | Application logic |
+| CSS | Styling and responsive layouts |
+| date-fns | Date formatting and manipulation |
+| React Icons | Icon library |
+| Swiper | Sliders and carousels |
+
+## 🚀 Getting Started
+
+Follow these instructions to run the project locally.
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- [Node.js](https://nodejs.org/) (LTS version recommended)
+- npm (included with Node.js)
+
+### Installation
+
+**1. Clone the repository**
+
+```bash
 git clone https://github.com/novosadnazar/weather-project.git
+```
 
-# Move into the project directory
+**2. Navigate to the project directory**
+
+```bash
 cd weather-project
+```
 
-# Install dependencies
+**3. Install dependencies**
+
+```bash
 npm install
+```
 
-# Start the development server
+**4. Start the development server**
+
+```bash
 npm run dev
-Open the local address displayed in your terminal.
-📜 Available Scripts
-Command	Description
-npm run dev	Starts the development server.
-npm run build	Creates an optimized production build.
-npm run preview	Previews the production build locally.
-npm run lint	Runs ESLint to check the code.
-npm run deploy	Deploys the dist directory to GitHub Pages.
-📁 Project Structure
-The structure below is a general example. Adjust it to match the actual files in your repository.
+```
+
+Open the local URL displayed in your terminal to view the application.
+
+## 📜 Available Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm run build` | Creates an optimized production build |
+| `npm run preview` | Previews the production build |
+| `npm run lint` | Runs ESLint to check the code |
+| `npm run deploy` | Deploys the application to GitHub Pages |
+
+## 📁 Project Structure
+
+```text
 weather-project/
 ├── public/
 ├── src/
@@ -61,19 +96,34 @@ weather-project/
 ├── index.html
 ├── package.json
 └── vite.config.js
-💡 What I Practiced
-- Building interfaces with reusable React components.
-- Organizing a frontend project.
-- Working with third-party libraries.
-- Creating responsive user interfaces.
-- Formatting and displaying date-related information.
-🖼️ Screenshots
-Add screenshots of the application here.
-<!--
-<div align="center">
-  <img src="./public/screenshots/weather-app.png" alt="Weather App screenshot" width="800" />
-</div>
--->👨‍💻 Author
-Nazar Novosad
-- GitHub: @novosadnazar
-- Repository: weather-project
+```
+
+*Note: The structure above is illustrative and should be adjusted to match the actual repository.*
+
+## 💡 What I Learned
+
+While developing this project, I gained practical experience with:
+
+- Building reusable components with React.
+- Structuring and organizing frontend applications.
+- Working with third-party libraries and dependencies.
+- Creating responsive layouts for different screen sizes.
+- Managing and formatting date-related information.
+- Using Vite for development and production builds.
+
+## 🖼️ Screenshots
+
+Screenshots of the application will be added here.
+
+<!-- Add your application screenshots below -->
+
+## 👨‍💻 Author
+
+**Nazar Novosad**
+
+- GitHub: [@novosadnazar](https://github.com/novosadnazar)
+- Project Repository: [Weather App](https://github.com/novosadnazar/weather-project)
+
+---
+
+⭐ If you find this project interesting, feel free to explore the source code!
