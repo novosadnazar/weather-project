@@ -1,38 +1,56 @@
-# 🌤️ Weather App
+# 🌤️ Weather Dashboard
 
-A modern and responsive weather application built with **React 19** and **Vite**. The project focuses on providing a clean, intuitive user interface and displaying weather-related information in an easy-to-understand format.
+A responsive weather dashboard built with **React 19**, **Redux Toolkit**, and **Vite**. Search for cities, monitor weather conditions, manage your favorite locations, and explore detailed weather information through a clean and intuitive interface.
 
-**[🌐 Live Demo](#) · [📂 Source Code](https://github.com/novosadnazar/weather-project)**
+<p align="center">
+  <a href="https://novosadnazar.github.io/weather-project/">🌐 Live Demo</a> ·
+  <a href="https://github.com/novosadnazar/weather-project">📂 Source Code</a>
+</p>
 
 ---
 
 ## 📌 About the Project
 
-Weather App is a frontend application developed as a personal project to practice modern React development and improve frontend engineering skills.
+Weather Dashboard is a frontend application designed to help users track weather conditions in multiple cities.
 
-The application features a responsive design, reusable UI components, and third-party libraries to create a smooth and user-friendly experience.
+The application integrates with the **OpenWeatherMap API** to retrieve real-time weather information and uses Redux Toolkit to manage application state.
+
+It also includes city management, favorites, additional weather details, and separate pages for easier navigation.
 
 **Project Status:** In Development
 
 ## ✨ Features
 
-- 📱 **Responsive Design** — optimized for desktop, tablet, and mobile devices.
-- 🌦️ **Weather Interface** — clear presentation of weather-related information.
-- 📅 **Date Formatting** — date manipulation and formatting with `date-fns`.
-- 🎨 **Weather Icons** — visual elements powered by `react-icons`.
-- 🧩 **Component-Based Architecture** — organized and reusable React components.
+- 🔍 **City Search** — search for cities and add them to your weather dashboard.
+- 🌍 **Multiple Cities** — manage weather information for different locations in one place.
+- 🌡️ **Weather Information** — view current temperature, weather conditions, and weather icons.
+- 💧 **Weather Details** — access additional information, including humidity, wind speed, pressure, visibility, and feels-like temperature.
+- ❤️ **Favorites** — add cities to your favorites and access them on a separate page.
+- 🔄 **Refresh Weather** — update weather information for individual cities.
+- 🗑️ **City Management** — select and remove cities from your dashboard.
+- 💾 **Local Storage** — preserve cities, favorites, and user-related application data between sessions.
+- 🧭 **Navigation** — navigate between the main dashboard, favorites, and contacts pages.
+- 🔔 **Notifications** — receive feedback about application actions.
+- 📱 **Responsive Design** — optimized for different screen sizes.
 
 ## 🛠️ Technologies
 
 | Technology | Purpose |
 |---|---|
 | React 19 | Building the user interface |
-| Vite | Development environment and build tool |
 | JavaScript (ES6+) | Application logic |
-| CSS | Styling and responsive layouts |
-| date-fns | Date formatting and manipulation |
-| React Icons | Icon library |
+| Redux Toolkit | Global state management |
+| React Redux | Connecting React components to Redux |
+| React Router DOM | Client-side navigation |
+| Vite | Development environment and build tool |
+| CSS Modules | Component-scoped styling |
+| OpenWeatherMap API | Retrieving weather information |
+| date-fns | Date formatting |
+| React Icons | Interface and weather icons |
 | Swiper | Sliders and carousels |
+| Local Storage | Persisting application data |
+| ESLint | Code quality and linting |
+| GitHub Pages | Application deployment |
 
 ## 🚀 Getting Started
 
@@ -40,7 +58,7 @@ Follow these instructions to run the project locally.
 
 ### Prerequisites
 
-Make sure you have the following installed:
+Make sure you have installed:
 
 - [Node.js](https://nodejs.org/) (LTS version recommended)
 - npm (included with Node.js)
@@ -71,7 +89,7 @@ npm install
 npm run dev
 ```
 
-Open the local URL displayed in your terminal to view the application.
+Open the local URL displayed in your terminal to access the application.
 
 ## 📜 Available Scripts
 
@@ -79,9 +97,9 @@ Open the local URL displayed in your terminal to view the application.
 |---|---|
 | `npm run dev` | Starts the development server |
 | `npm run build` | Creates an optimized production build |
-| `npm run preview` | Previews the production build |
+| `npm run preview` | Previews the production build locally |
 | `npm run lint` | Runs ESLint to check the code |
-| `npm run deploy` | Deploys the application to GitHub Pages |
+| `npm run deploy` | Builds and deploys the application to GitHub Pages |
 
 ## 📁 Project Structure
 
@@ -90,40 +108,63 @@ weather-project/
 ├── public/
 ├── src/
 │   ├── assets/
+│   │   └── img/
 │   ├── components/
+│   │   ├── CardList/
+│   │   ├── CityCard/
+│   │   ├── Contacts/
+│   │   ├── Footer/
+│   │   ├── Gallery/
+│   │   ├── Header/
+│   │   ├── Hero/
+│   │   ├── Modal/
+│   │   ├── NewsPart/
+│   │   ├── Slider/
+│   │   └── Toasts/
+│   ├── services/
+│   │   └── weatherOpen.js
+│   ├── store/
+│   │   ├── citiesSlice.js
+│   │   ├── index.js
+│   │   ├── load.js
+│   │   └── notesSlice.js
 │   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
 │   └── main.jsx
 ├── index.html
 ├── package.json
 └── vite.config.js
 ```
 
-*Note: The structure above is illustrative and should be adjusted to match the actual repository.*
+## 🧠 What I Learned
 
-## 💡 What I Learned
+Through this project, I gained practical experience with:
 
-While developing this project, I gained practical experience with:
-
-- Building reusable components with React.
-- Structuring and organizing frontend applications.
-- Working with third-party libraries and dependencies.
-- Creating responsive layouts for different screen sizes.
-- Managing and formatting date-related information.
-- Using Vite for development and production builds.
+- Building larger React applications using reusable components.
+- Managing global application state with Redux Toolkit.
+- Working with asynchronous operations and external APIs.
+- Implementing client-side routing with React Router.
+- Persisting application data using Local Storage.
+- Organizing application logic into separate components, services, and Redux slices.
+- Creating responsive layouts with CSS Modules.
+- Handling user interactions, notifications, and application errors.
+- Deploying React applications using GitHub Pages.
 
 ## 🖼️ Screenshots
 
 Screenshots of the application will be added here.
 
-<!-- Add your application screenshots below -->
+<!-- Add screenshots of the dashboard, favorites page, and other sections -->
 
 ## 👨‍💻 Author
 
 **Nazar Novosad**
 
 - GitHub: [@novosadnazar](https://github.com/novosadnazar)
-- Project Repository: [Weather App](https://github.com/novosadnazar/weather-project)
+- Repository: [Weather Dashboard](https://github.com/novosadnazar/weather-project)
+- Live Demo: [Weather Dashboard](https://novosadnazar.github.io/weather-project/)
 
 ---
 
-⭐ If you find this project interesting, feel free to explore the source code!
+⭐ Feel free to explore the project and check out the source code!
